@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5 Practice: Functions, Scope &amp; Refactoring | ISP Cyber Code Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #080C14;
+      --card-bg: rgba(16, 24, 40, 0.85);
+      --neon-cyan: #00F3FF;
+      --neon-magenta: #FF007F;
+      --neon-green: #39FF14;
+      --neon-gold: #FCB600;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border-glow: rgba(0, 243, 255, 0.3);
+      --code-bg: #0D1117;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.08) 0%, transparent 40%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header { text-align: center; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+    .badge-bar { display: inline-block; background: rgba(0, 243, 255, 0.1); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); font-family: 'Fira Code', monospace; font-size: 0.85rem; padding: 4px 14px; border-radius: 20px; letter-spacing: 1.5px; margin-bottom: 10px; }
+    h1 { font-size: 2.2rem; font-weight: 900; color: #FFF; text-shadow: 0 0 15px rgba(0, 243, 255, 0.5); margin-bottom: 8px; }
+    p.subtitle { color: var(--text-muted); font-size: 1rem; max-width: 760px; margin: 0 auto; }
+
+    .nav-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+    .nav-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glow); color: var(--neon-cyan); padding: 10px 18px; border-radius: 8px; text-decoration: none; font-family: 'Fira Code', monospace; font-size: 0.85rem; transition: 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+    .nav-btn:hover { background: rgba(0, 243, 255, 0.15); border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(0, 243, 255, 0.4); }
+    .nav-btn.gold-btn { border-color: var(--neon-gold); color: var(--neon-gold); background: rgba(252, 182, 0, 0.08); }
+    .nav-btn.gold-btn:hover { background: rgba(252, 182, 0, 0.2); box-shadow: 0 0 14px rgba(252, 182, 0, 0.4); }
+
+    .tasks-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+    @media (max-width: 600px) { .tasks-container { grid-template-columns: 1fr; } }
+
+    .task-card { background: var(--card-bg); border: 1px solid var(--border-glow); border-radius: 16px; padding: 1.8rem; backdrop-filter: blur(12px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease, border-color 0.3s ease; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .task-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)); }
+    .task-card:hover { transform: translateY(-4px); border-color: var(--neon-cyan); box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2); }
+    .task-card.full-width { grid-column: 1 / -1; }
+
+    .task-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 0.8rem; gap: 10px; }
+    .task-title { font-size: 1.25rem; font-weight: 700; color: #FFF; display: flex; align-items: center; gap: 10px; }
+    .task-tag { background: var(--neon-magenta); color: #FFF; font-family: 'Fira Code', monospace; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; white-space: nowrap; }
+
+    .task-desc { font-size: 0.92rem; color: var(--text-main); margin-bottom: 1rem; line-height: 1.6; }
+    .task-desc code { background: rgba(0, 243, 255, 0.12); color: var(--neon-cyan); padding: 1px 6px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.84rem; }
+
+    .topics-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+    .topic-pill { background: rgba(0, 243, 255, 0.1); border: 1px solid rgba(0, 243, 255, 0.3); color: var(--neon-cyan); font-family: 'Fira Code', monospace; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; }
+
+    .download-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(252, 182, 0, 0.35); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.2rem; }
+    .download-zip-btn { background: linear-gradient(135deg, var(--neon-gold), #FF9F1C); color: #080C14; font-family: 'Fira Code', monospace; font-size: 0.82rem; font-weight: 700; padding: 7px 14px; border-radius: 6px; text-decoration: none; transition: 0.25s ease; display: inline-flex; align-items: center; gap: 6px; }
+    .download-zip-btn:hover { transform: translateY(-1px); box-shadow: 0 0 14px rgba(252, 182, 0, 0.55); }
+    .file-dl-link { font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--neon-cyan); background: rgba(0, 243, 255, 0.08); border: 1px solid rgba(0, 243, 255, 0.25); padding: 5px 10px; border-radius: 5px; text-decoration: none; transition: 0.2s ease; }
+    .file-dl-link:hover { background: rgba(0, 243, 255, 0.2); border-color: var(--neon-cyan); }
+
+    .preview-box { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 0.8rem; margin-bottom: 1rem; }
+    .preview-label { font-family: 'Fira Code', monospace; font-size: 0.75rem; color: var(--neon-gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .preview-img { width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+    .code-block { background: var(--code-bg); border-radius: 8px; padding: 1rem; font-family: 'Fira Code', monospace; font-size: 0.82rem; line-height: 1.55; color: #F8FAFC; border-left: 3px solid var(--neon-cyan); margin-bottom: 1rem; overflow-x: auto; }
+    .code-block .keyword { color: var(--neon-magenta); font-weight: 700; }
+    .code-block .string { color: var(--neon-green); }
+    .code-block .func { color: var(--neon-cyan); }
+    .code-block .comment { color: #64748B; font-style: italic; }
+    .code-block .var-name { color: var(--neon-gold); }
+
+    .criteria-box { background: rgba(0, 0, 0, 0.3); border: 1px dashed rgba(57, 255, 20, 0.4); border-radius: 8px; padding: 0.85rem 1rem; margin-top: auto; }
+    .criteria-title { font-size: 0.8rem; font-weight: 700; color: var(--neon-green); font-family: 'Fira Code', monospace; text-transform: uppercase; margin-bottom: 6px; }
+    .criteria-list { list-style: none; font-size: 0.85rem; color: var(--text-muted); }
+    .criteria-list li { margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .criteria-list li::before { content: "✓"; color: var(--neon-green); font-weight: bold; }
+
+    footer { text-align: center; margin-top: 3rem; color: var(--text-muted); font-size: 0.85rem; position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="badge-bar">STUDENT PRACTICE PORTAL • LESSON 5</div>
+    <h1>Lesson 5 Practice: Functions &amp; Scope</h1>
+    <p class="subtitle">Master JavaScript code blocks, variable scope, function refactoring (DRY), parameters &amp; arguments, and interactive calculations.</p>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-btn">← Back to Main Portal</a>
+    <a href="module5-cards.html" target="_blank" class="nav-btn">📖 Open Module 5 Reference Cards ↗</a>
+    <a href="downloads/Lesson_5_All_Starter_Files.zip" download class="nav-btn gold-btn">⬇ Download All Starter Files (.zip)</a>
+  </nav>
+
+  <main class="tasks-container">
+
+    <!-- TASK 1 -->
+    <section class="task-card">
+      <div class="task-header">
+        <h2 class="task-title">📦 Task 1: Product List &amp; Scope Fix</h2>
+        <span class="task-tag">TASK 01</span>
+      </div>
+
+      <div class="topics-row">
+        <span class="topic-pill">Block Scope {}</span>
+        <span class="topic-pill">Global Accumulator</span>
+        <span class="topic-pill">Number(prompt())</span>
+        <span class="topic-pill">Backticks `...`</span>
+      </div>
+
+      <p class="task-desc">
+        Download the starter files and fix <code>main.js</code> so that there are no errors in the browser console (<code>F12</code>) and the document displays the correct result: a numbered list of 3 products with their individual weights and the accurate total weight of all products.
+      </p>
+
+      <div class="download-bar">
+        <a href="downloads/Task_1.zip" download class="download-zip-btn">⬇ Task_1.zip</a>
+        <a href="starter-files/Task_1/index.html" download class="file-dl-link">index.html</a>
+        <a href="starter-files/Task_1/main.js" download class="file-dl-link">main.js</a>
+      </div>
+
+      <div class="code-block">
+        <span class="comment">// Starter bug preview in main.js</span><br>
+        <span class="keyword">let</span> <span class="var-name">totalWeight</span> = <span class="string">0</span>;<br>
+        {<br>
+        &nbsp;&nbsp;<span class="var-name">index</span>++;<br>
+        &nbsp;&nbsp;<span class="keyword">let</span> <span class="var-name">weight</span> = <span class="func">prompt</span>(<span class="string">`Enter weight of product ${index}`</span>);<br>
+        &nbsp;&nbsp;<span class="keyword">let</span> <span class="var-name">totalWeight</span> = <span class="var-name">totalWeight</span> + <span class="var-name">weight</span>; <span class="comment">// Fix scope &amp; Number()!</span><br>
+        }
+      </div>
+
+      <div class="criteria-box">
+        <div class="criteria-title">Success Criteria</div>
+        <ul class="criteria-list">
+          <li>No ReferenceError or other errors in DevTools Console (F12)</li>
+          <li>Each product displays its entered numeric weight</li>
+          <li>Total weight calculates the true mathematical sum</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TASK 2 -->
+    <section class="task-card">
+      <div class="task-header">
+        <h2 class="task-title">🥟 Task 2: Cooking Pelmeni Refactoring</h2>
+        <span class="task-tag">TASK 02</span>
+      </div>
+
+      <div class="topics-row">
+        <span class="topic-pill">DRY Principle</span>
+        <span class="topic-pill">Functions</span>
+        <span class="topic-pill">Parameters</span>
+        <span class="topic-pill">Template Literals</span>
+      </div>
+
+      <p class="task-desc">
+        Make the pelmeni cooking recipe program shorter:<br>
+        1. Combine multiple <code>document.write()</code> commands into a single concise output.<br>
+        2. Identify the repeating code fragment and create a reusable function with parameters (<code>text</code>, <code>className</code>).<br>
+        3. Call the function with the required arguments for all 6 recipe steps.
+      </p>
+
+      <div class="download-bar">
+        <a href="downloads/Task_2.zip" download class="download-zip-btn">⬇ Task_2.zip</a>
+        <a href="starter-files/Task_2/index.html" download class="file-dl-link">index.html</a>
+        <a href="starter-files/Task_2/main.js" download class="file-dl-link">main.js</a>
+        <a href="starter-files/Task_2/style.css" download class="file-dl-link">style.css</a>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label">Expected Browser Result</div>
+        <img src="images/task2-pelmeni-en.png" alt="Cooking Pelmeni Expected Result" class="preview-img">
+      </div>
+
+      <div class="criteria-box">
+        <div class="criteria-title">Success Criteria</div>
+        <ul class="criteria-list">
+          <li>Repeating HTML step block is extracted into one function</li>
+          <li>Warning step (brown) and Finish step (purple) keep their styles</li>
+          <li>All 6 numbered steps match the expected browser preview</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TASK 3 -->
+    <section class="task-card">
+      <div class="task-header">
+        <h2 class="task-title">💻 Task 3: Computer Specifications Bug Hunt</h2>
+        <span class="task-tag">TASK 03</span>
+      </div>
+
+      <div class="topics-row">
+        <span class="topic-pill">Helper Functions</span>
+        <span class="topic-pill">Argument Order</span>
+        <span class="topic-pill">HTML Tag Syntax</span>
+        <span class="topic-pill">Flex Container</span>
+      </div>
+
+      <p class="task-desc">
+        The online store product page is broken! The starter code in <code>main.js</code> contains <strong>logical errors</strong> across its helper functions (<code>createElement</code>, <code>createStrong</code>, <code>createItem</code>) and container closing tags. Fix the program so the specification cards render accurately.
+      </p>
+
+      <div class="download-bar">
+        <a href="downloads/Task_3.zip" download class="download-zip-btn">⬇ Task_3.zip</a>
+        <a href="starter-files/Task_3/index.html" download class="file-dl-link">index.html</a>
+        <a href="starter-files/Task_3/main.js" download class="file-dl-link">main.js</a>
+        <a href="starter-files/Task_3/style.css" download class="file-dl-link">style.css</a>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label">Expected Browser Result</div>
+        <img src="images/task3-specs-en.png" alt="Computer Specifications Expected Result" class="preview-img">
+      </div>
+
+      <div class="criteria-box">
+        <div class="criteria-title">Success Criteria</div>
+        <ul class="criteria-list">
+          <li>No errors in DevTools Console</li>
+          <li>All 4 cards sit side-by-side inside the flex container</li>
+          <li>Titles (Processor, RAM, SSD, Screen Size) appear above values</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TASK 4 -->
+    <section class="task-card">
+      <div class="task-header">
+        <h2 class="task-title">🎓 Task 4: Student List &amp; Keyboard Input</h2>
+        <span class="task-tag">TASK 04</span>
+      </div>
+
+      <div class="topics-row">
+        <span class="topic-pill">prompt()</span>
+        <span class="topic-pill">Number()</span>
+        <span class="topic-pill">Helper Functions</span>
+        <span class="topic-pill">Age Calculation</span>
+      </div>
+
+      <p class="task-desc">
+        Study the starter code in <code>main.js</code> and notice how helper functions (<code>printText</code>, <code>printStrong</code>, <code>printAge</code>, <code>printStudent</code>) work together. Add the ability to enter each student's <strong>name</strong> and <strong>birth year</strong> from the keyboard using <code>prompt()</code>.
+      </p>
+
+      <div class="download-bar">
+        <a href="downloads/Task_4.zip" download class="download-zip-btn">⬇ Task_4.zip</a>
+        <a href="starter-files/Task_4/index.html" download class="file-dl-link">index.html</a>
+        <a href="starter-files/Task_4/main.js" download class="file-dl-link">main.js</a>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label">Expected Browser Result</div>
+        <img src="images/task4-students-en.png" alt="Student List Expected Result" class="preview-img">
+      </div>
+
+      <div class="criteria-box">
+        <div class="criteria-title">Success Criteria</div>
+        <ul class="criteria-list">
+          <li>No errors in DevTools Console</li>
+          <li>Student names and birth years are entered via prompt()</li>
+          <li>Formatted HTML elements and bold values match the preview</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TASK 5 -->
+    <section class="task-card full-width">
+      <div class="task-header">
+        <h2 class="task-title">🥗 Task 5: Dish Calorie Calculator</h2>
+        <span class="task-tag">TASK 05 • CHALLENGE</span>
+      </div>
+
+      <div class="topics-row">
+        <span class="topic-pill">Functions &amp; Arguments</span>
+        <span class="topic-pill">prompt() &amp; Number()</span>
+        <span class="topic-pill">Increment index++</span>
+        <span class="topic-pill">Total Accumulator</span>
+        <span class="topic-pill">Styled HTML Output</span>
+      </div>
+
+      <p class="task-desc">
+        Build a complete <strong>Dish Calorie Calculator</strong> application using functions, arguments, <code>prompt()</code>, and the increment operator (<code>++</code>). For 3 ingredients, capture the ingredient name, calories per gram/unit, and weight in grams, calculate each item's total calories, and display the combined total calories of the entire dish at the bottom.
+      </p>
+
+      <div class="download-bar">
+        <a href="downloads/Task_5.zip" download class="download-zip-btn">⬇ Task_5.zip</a>
+        <a href="starter-files/Task_5/index.html" download class="file-dl-link">index.html</a>
+        <a href="starter-files/Task_5/main.js" download class="file-dl-link">main.js</a>
+        <a href="starter-files/Task_5/style.css" download class="file-dl-link">style.css</a>
+      </div>
+
+      <div class="preview-box" style="max-width: 820px;">
+        <div class="preview-label">Expected Browser Result</div>
+        <img src="images/task5-calories-en.png" alt="Dish Calorie Calculator Expected Result" class="preview-img">
+      </div>
+
+      <div class="criteria-box">
+        <div class="criteria-title">Success Criteria</div>
+        <ul class="criteria-list">
+          <li>No errors in DevTools Console</li>
+          <li>Ingredient data is entered via keyboard using prompt()</li>
+          <li>Functions with arguments and index++ increment are used</li>
+          <li>Styled HTML cards display each item and the final dish calorie total</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>International School Phuket (ISP) • Web Development Curriculum • Lesson 5 Practice</p>
+  </footer>
+
+</body>
+</html>
