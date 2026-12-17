@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Playfair+Display:wght@700;900&amp;display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Merriweather', Georgia, serif;
+  min-height: 100vh;
+  background-color: #1f2d24;
+  background-image: radial-gradient(circle at top, #2c4033 0%, #16211a 100%);
+  color: #2b2118;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.3rem;
+  color: #f4e4bc;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid #c59b27;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+p {
+  background-color: #fdf6e3;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 29px,
+    rgba(197, 155, 39, 0.18) 30px
+  );
+  border: 2px solid #c59b27;
+  border-left: 10px solid #7a1c1c;
+  border-radius: 6px;
+  padding: 1.8rem 3rem;
+  font-size: 1.3rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  min-width: 320px;
+  text-align: center;
+}
+
+strong {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 14px;
+  background-color: #7a1c1c;
+  color: #fdf6e3;
+  border: 1px solid #c59b27;
+  border-radius: 4px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
