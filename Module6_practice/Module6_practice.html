@@ -205,37 +205,35 @@
         <span class="section-tag">TASK 03</span>
         <div class="task-header">
           <h2 class="neon-heading green-glow">
-            💻 Task 3: Computer Specifications Bug Hunt
+            📋 Task 3: Numbered Avengers List
           </h2>
         </div>
 
         <div class="badge-bar">
-          Helper Functions • Argument Order • HTML Tag Syntax • Flex Container
+          Global Counter • index++ • HTML &lt;li&gt; Return
         </div>
 
         <p class="section-desc">
-          The online store product page is broken! The starter code in
-          <code>main.js</code> contains <strong>logical errors</strong> across
-          its helper functions (<code>createElement</code>,
-          <code>createStrong</code>, <code>createItem</code>) and container
-          closing tags. Fix the program so the specification cards render
-          accurately.
+          This program prints a list of students to the document. Add sequential
+          numbering (<code>1)</code>, <code>2)</code>, ...) to each student
+          using an <code>index</code> variable and the increment operator
+          (<code>++</code>).
         </p>
 
         <div class="download-bar">
-          <a href="../Lesson5_practice/downloads/Task_3.zip" download class="download-zip-btn"
+          <a href="downloads/Task_3.zip" download class="download-zip-btn"
             >⬇ Task_3.zip</a
           >
           <a
-            href="../Lesson5_practice/starter-files/Task_3/index.html"
+            href="starter-files/Task_3/index.html"
             download
             class="file-dl-link"
             >index.html</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_3/main.js" download class="file-dl-link"
+          <a href="starter-files/Task_3/main.js" download class="file-dl-link"
             >main.js</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_3/style.css" download class="file-dl-link"
+          <a href="Task_3/style.css" download class="file-dl-link"
             >style.css</a
           >
         </div>
@@ -243,21 +241,33 @@
         <div class="preview-box">
           <div class="preview-label">Expected Browser Result</div>
           <img
-            src="../Lesson5_practice/images/task3-specs-en.png"
-            alt="Computer Specifications Expected Result"
+            src="images/task3-students.png"
+            alt="Task 3 Expected Output: Avengers List"
             class="preview-img"
           />
         </div>
 
+        <div class="code-block">
+          <span class="keyword">function</span> <span class="func">getUserLi</span>(<span class="var-name">name</span>, <span class="var-name">year</span>) {
+            <span class="keyword">return</span> <span class="string">`&lt;li&gt; ${name}, birth year: ${year}, age: ${getAge(year)}&lt;/li&gt;`</span>
+          }
+        </div>
+
         <div class="cyber-card">
           <div class="card-header">
-            <h3>Success Criteria</h3>
+            <h3>Troubleshooting Guide (If Stuck)</h3>
           </div>
           <ul class="cyber-list">
-            <li>No errors in DevTools Console</li>
-            <li>All 4 cards sit side-by-side inside the flex container</li>
+            <li><strong>Step 1:</strong> Declare <code>let index = 0</code> in
+              global scope (outside <code>getUserLi</code>) so it remembers the
+              count across calls.</li>
+            <li><strong>Step 2:</strong> Inside <code>getUserLi</code>, run
+              <code>index++</code> before <code>return</code>, then render
+              <code>${index}) ${name}...</code>.</li>
             <li>
-              Titles (Processor, RAM, SSD, Screen Size) appear above values
+              <strong>Alternative:</strong> Pass <code>index</code> as a
+              parameter: <code>getUserLi(index, name, year)</code> and increment
+              before each call.
             </li>
           </ul>
         </div>
