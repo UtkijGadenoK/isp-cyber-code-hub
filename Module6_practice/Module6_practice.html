@@ -278,34 +278,31 @@
         <span class="section-tag">TASK 04</span>
         <div class="task-header">
           <h2 class="neon-heading cyan-glow">
-            🎓 Task 4: Student List &amp; Keyboard Input
+            🏷️ Task 4: Code Optimization &amp; Refactoring
           </h2>
         </div>
 
         <div class="badge-bar">
-          prompt() • Number() • Helper Functions • Age Calculation
+          DRY Principle • Helper Functions • Compact Code
         </div>
 
         <p class="section-desc">
-          Study the starter code in <code>main.js</code> and notice how helper
-          functions (<code>printText</code>, <code>printStrong</code>,
-          <code>printAge</code>, <code>printStudent</code>) work together. Add
-          the ability to enter each student's <strong>name</strong> and
-          <strong>birth year</strong> from the keyboard using
-          <code>prompt()</code>.
+          Make the order summary script more compact using functions,
+          <code>return</code> values, and single-line string output. Eliminate
+          the repeated <code>{ ... }</code> blocks!
         </p>
 
         <div class="download-bar">
-          <a href="../Lesson5_practice/downloads/Task_4.zip" download class="download-zip-btn"
+          <a href="downloads/Task_4.zip" download class="download-zip-btn"
             >⬇ Task_4.zip</a
           >
           <a
-            href="../Lesson5_practice/starter-files/Task_4/index.html"
+            href="starter-files/Task_4/index.html"
             download
             class="file-dl-link"
             >index.html</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_4/main.js" download class="file-dl-link"
+          <a href="starter-files/Task_4/main.js" download class="file-dl-link"
             >main.js</a
           >
         </div>
@@ -313,20 +310,34 @@
         <div class="preview-box">
           <div class="preview-label">Expected Browser Result</div>
           <img
-            src="../Lesson5_practice/images/task4-students-en.png"
-            alt="Student List Expected Result"
+            src="images/task4-order.png"
+            alt="Task 4 Expected Output: Your Order"
             class="preview-img"
           />
         </div>
 
+        <div class="code-block">
+          <span class="comment"
+            >// Combine 3 document.write calls into 1, and extract a
+            printProduct() function!</span>
+          <span class="keyword">function</span> <span class="func">printParagraph</span>(<span class="var-name">text</span>) { 
+            <span class="func">document</span>.<span class="func">write</span>(<span class="string">`&lt;p&gt;${text}&lt;/p&gt;`</span>) 
+          }
+        </div>
+
         <div class="cyber-card">
           <div class="card-header">
-            <h3>Success Criteria</h3>
+            <h3>Troubleshooting Guide (If Stuck)</h3>
           </div>
           <ul class="cyber-list">
-            <li>No errors in DevTools Console</li>
-            <li>Student names and birth years are entered via prompt()</li>
-            <li>Formatted HTML elements and bold values match the preview</li>
+            <li><strong>Step 1:</strong> Return expressions directly:
+              <code>return price - (price / 100 * percent)</code> without an
+              extra <code>result</code> variable.</li>
+            <li><strong>Step 2:</strong> Create
+              <code>printOrderItem(product, price, discount)</code> to replace
+              the 3 repeated <code>{ ... }</code> blocks.</li>
+            <li><strong>Step 3:</strong> Call it 3 times:
+              <code>printOrderItem("T-shirt", 800, 15)</code>, etc.</li>
           </ul>
         </div>
       </section>
