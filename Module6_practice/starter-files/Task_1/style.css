@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8 0%, #fff0f6 50%, #e0f4ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+body {
+  font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ff4d94;
+  background-color: #ffffff;
+  border: 4px dashed #ff85b3;
+  border-radius: 28px;
+  padding: 2.5rem 3.5rem;
+  text-align: center;
+  box-shadow:
+    0 12px 0 #ffb3d1,
+    0 18px 35px rgba(255, 105, 180, 0.25);
+  position: relative;
+  max-width: 650px;
+}
+
+body::before {
+  content: '✨ 🌸 💖';
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 6px;
+}
+
+body::after {
+  content: '🎀 Kawaii Greeting Card 🎀';
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b366ff;
+  margin-top: 1rem;
+  letter-spacing: 1px;
+}
