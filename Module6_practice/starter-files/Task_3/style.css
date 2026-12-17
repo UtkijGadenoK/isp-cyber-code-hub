@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Playfair+Display:wght@700;900&amp;display=swap');
+@import url('[suspicious link removed]');
 
 * {
   box-sizing: border-box;
@@ -7,54 +7,64 @@
 }
 
 body {
-  font-family: 'Merriweather', Georgia, serif;
+  font-family: 'Crimson Text', Georgia, serif;
   min-height: 100vh;
-  background-color: #1f2d24;
-  background-image: radial-gradient(circle at top, #2c4033 0%, #16211a 100%);
-  color: #2b2118;
+  background: radial-gradient(circle at top, #2a1829 0%, #0f0c18 100%);
+  color: #f3e5ab;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 2rem;
-}
-h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 2.3rem;
-  color: #f4e4bc;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid #c59b27;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-}
-p {
-  background-color: #fdf6e3;
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent 29px,
-    rgba(197, 155, 39, 0.18) 30px
-  );
-  border: 2px solid #c59b27;
-  border-left: 10px solid #7a1c1c;
-  border-radius: 6px;
-  padding: 1.8rem 3rem;
-  font-size: 1.3rem;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  min-width: 320px;
-  text-align: center;
+  padding: 3rem 1.5rem;
 }
 
-strong {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 3px 14px;
-  background-color: #7a1c1c;
-  color: #fdf6e3;
-  border: 1px solid #c59b27;
-  border-radius: 4px;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.5rem;
-  letter-spacing: 1px;
+h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 2rem;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+}
+
+h1::before,
+h1::after {
+  content: ' ✦ ';
+  color: #b8860b;
+}
+
+ul {
+  list-style: none;
+  width: 100%;
+  max-width: 680px;
+  background: linear-gradient(180deg, #f5e6c4 0%, #ead2a0 100%);
+  color: #2c1810;
+  border: 4px double #8b5a2b;
+  border-radius: 10px;
+  padding: 2rem 2.2rem;
+  box-shadow:
+    0 0 35px rgba(255, 215, 0, 0.18),
+    0 15px 40px rgba(0, 0, 0, 0.7);
+}
+li {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px dashed rgba(139, 90, 43, 0.45);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+  border-radius: 6px;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li:hover {
+  background-color: rgba(127, 9, 9, 0.1);
+  transform: translateX(6px);
+  color: #7f0909;
 }
