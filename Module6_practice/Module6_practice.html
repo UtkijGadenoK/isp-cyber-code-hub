@@ -347,61 +347,88 @@
         <span class="section-tag">TASK 05</span>
         <div class="task-header">
           <h2 class="neon-heading magenta-glow">
-            🥗 Task 5: Dish Calorie Calculator
+            🐾 Task 5: Animal Shelter Cards (<code>getPetInfoLi</code>)
           </h2>
         </div>
 
         <div class="badge-bar">
-          Functions &amp; Arguments • prompt() &amp; Number() • Increment index++ • Total Accumulator • Styled HTML Output
+          Nested Helpers • getH2 / getSpan / getStrong • DOM Structure
         </div>
 
         <p class="section-desc">
-          Build a complete <strong>Dish Calorie Calculator</strong> application
-          using functions, arguments, <code>prompt()</code>, and the increment
-          operator (<code>++</code>). For 3 ingredients, capture the ingredient
-          name, calories per gram/unit, and weight in grams, calculate each
-          item's total calories, and display the combined total calories of the
-          entire dish at the bottom.
+          The <code>getPetInfoLi(index, name, weight, year)</code> function must
+          <strong>return</strong> an
+          <code>&lt;li class="list__item"&gt;</code> HTML string representing a
+          pet card. Complete it using the provided helper functions
+          (<code>getH2</code>, <code>getSpan</code>, <code>getStrong</code>,
+          <code>getAge</code>) so the shelter grid renders properly.
         </p>
 
         <div class="download-bar">
-          <a href="../Lesson5_practice/downloads/Task_5.zip" download class="download-zip-btn"
+          <a href="downloads/Task_5.zip" download class="download-zip-btn"
             >⬇ Task_5.zip</a
           >
           <a
-            href="../Lesson5_practice/starter-files/Task_5/index.html"
+            href="starter-files/Task_5/index.html"
             download
             class="file-dl-link"
             >index.html</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_5/main.js" download class="file-dl-link"
+          <a href="starter-files/Task_5/main.js" download class="file-dl-link"
             >main.js</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_5/style.css" download class="file-dl-link"
+          <a href="starter-files/Task_5/style.css" download class="file-dl-link"
             >style.css</a
           >
         </div>
 
-        <div class="preview-box" style="max-width: 820px">
-          <div class="preview-label">Expected Browser Result</div>
+        <div class="preview-box">
+          <div class="preview-label">Expected HTML Structure (DevTools Elements Tab)</div>
           <img
-            src="../Lesson5_practice/images/task5-calories-en.png"
-            alt="Dish Calorie Calculator Expected Result"
+            src="images/task5-dom.png"
+            alt="Task 5 Expected DOM Structure"
+            class="preview-img"
+          />
+
+          <div class="preview-label">Expected Browser Output</div>
+          <img
+            src="images/task5-shelter.png"
+            alt="Task 5 Expected Output: Animals in the Shelter"
             class="preview-img"
           />
         </div>
 
+        <div class="code-block">
+          <span class="comment">// Complete this function in main.js:</span>
+          <span class="keyword">function</span> <span class="func">getPetInfoLi</span>(<span class="var-name">index</span>, <span class="var-name">name</span>, <span class="var-name">weight</span>, <span class="var-name">year</span>) {
+            <span class="keyword">return</span> <span class="string">`&lt;li class="list__item"&gt; ${getH2(`${index}. ${name}`,
+            "list__title")} ${getSpan(`Weight: ${getStrong(weight)} kg`,
+            "list__caption")} ${getSpan(`Birth Year: ${getStrong(year)}`,
+            "list__caption")} ${getSpan(`Age: ${getStrong(getAge(year))} years`,
+            "list__caption")} &lt;/li&gt;`</span>
+          }
+        </div>
+
         <div class="cyber-card">
           <div class="card-header">
-            <h3>Success Criteria</h3>
+            <h3>Troubleshooting Guide (If Stuck)</h3>
           </div>
           <ul class="cyber-list">
-            <li>No errors in DevTools Console</li>
-            <li>Ingredient data is entered via keyboard using prompt()</li>
+            <li><strong
+                >Use <code>return</code>, not
+                <code>document.write</code>:</strong
+              >
+              The caller already runs
+              <code>document.write(getPetInfoLi(...))</code>.</li>
+            <li><strong>Check class names:</strong> Pass
+              <code>"list__title"</code> to <code>getH2</code> and
+              <code>"list__caption"</code> to each <code>getSpan</code> so
+              <code>style.css</code> styles the cards.</li>
             <li>Functions with arguments and index++ increment are used</li>
             <li>
-              Styled HTML cards display each item and the final dish calorie
-              total
+              <strong>Verify in DevTools (<kbd>F12</kbd>):</strong> Compare your
+              rendered <code>&lt;li class="list__item"&gt;</code> tree against
+              the Elements screenshot above.
             </li>
           </ul>
         </div>
@@ -410,8 +437,8 @@
 
     <footer class="cyber-footer">
       <p>
-        International School Phuket (ISP) • Web Development Curriculum • Lesson
-        5 Practice
+        International School Phuket (ISP) • Web Development Curriculum • Module
+        6 Practice
       </p>
     </footer>
   </body>
