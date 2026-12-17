@@ -623,6 +623,7 @@ p.subtitle {
   border-left: 3px solid var(--neon-cyan);
   margin-bottom: 1rem;
   overflow-x: auto;
+  white-space: pre-wrap;
 }
 
 .code-block .keyword {
