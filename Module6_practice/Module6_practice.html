@@ -125,38 +125,35 @@
         <span class="section-tag">TASK 02</span>
         <div class="task-header">
           <h2 class="neon-heading magenta-glow">
-            🥟 Task 2: Cooking Pelmeni Refactoring
+            🎂 Task 2: Age Calculator from <code>prompt()
           </h2>
         </div>
 
         <div class="badge-bar">
-          DRY Principle • Functions • Parameters • Template Literals
+          return value • Reserved Keywords • Number(prompt())
         </div>
 
         <p class="section-desc">
-          Make the pelmeni cooking recipe program shorter:<br />
-          1. Combine multiple <code>document.write()</code> commands into a
-          single concise output.<br />
-          2. Identify the repeating code fragment and create a reusable function
-          with parameters (<code>text</code>, <code>className</code>).<br />
-          3. Call the function with the required arguments for all 6 recipe
-          steps.
+          Fix <code>main.js</code> so the document displays the user's age
+          calculated from the birth year entered into <code>prompt()</code>.
+          Study the <code>numberPrompt()</code> helper function and find why it
+          fails.
         </p>
 
         <div class="download-bar">
-          <a href="../Lesson5_practice/downloads/Task_2.zip" download class="download-zip-btn"
+          <a href="downloads/Task_2.zip" download class="download-zip-btn"
             >⬇ Task_2.zip</a
           >
           <a
-            href="../Lesson5_practice/starter-files/Task_2/index.html"
+            href="starter-files/Task_2/index.html"
             download
             class="file-dl-link"
             >index.html</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_2/main.js" download class="file-dl-link"
+          <a href="starter-files/Task_2/main.js" download class="file-dl-link"
             >main.js</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_2/style.css" download class="file-dl-link"
+          <a href="starter-files/Task_2/style.css" download class="file-dl-link"
             >style.css</a
           >
         </div>
@@ -164,22 +161,41 @@
         <div class="preview-box">
           <div class="preview-label">Expected Browser Result</div>
           <img
-            src="../Lesson5_practice/images/task2-pelmeni-en.png"
-            alt="Cooking Pelmeni Expected Result"
+            src="images/task2-age.png"
+            alt="Task 2 Expected Output: Age Calculation - Age: 31"
             class="preview-img"
           />
         </div>
 
+        <div class="code-block">
+          <span class="comment">// Starter main.js (contains bugs!)</span>
+          <span class="keyword">function</span> <span class="func">getAge</span>(<span class="var-name">year</span>) {
+            <span class="keyword">let</span> <span class="keyword">return</span> = <span class="num">2023</span> - <span class="var-name">year</span>
+          }
+
+          <span class="keyword">function</span> <span class="func">numberPrompt</span>(<span class="var-name">text</span>) { 
+            <span class="keyword">let</span> <span class="var-name">year</span> = <span class="func">prompt</span>(<span class="var-name">text</span>)
+            <span class="keyword">return</span> <span class="var-name">numberYear</span>
+            <span class="keyword">let</span> <span class="var-name">numberYear</span> = <span class="func">Number</span>(<span class="var-name">text</span>) }
+        </div>
+
         <div class="cyber-card">
           <div class="card-header">
-            <h3>Success Criteria</h3>
+            <h3>Troubleshooting Guide (If Stuck)</h3>
           </div>
           <ul class="cyber-list">
-            <li>Repeating HTML step block is extracted into one function</li>
+            <li><strong>Bug 1 (Reserved word):</strong> <code>return</code> cannot
+              be used as a variable name (<code>let return = ...</code> is a
+              SyntaxError). Write <code>return 2023 - year</code>.</li>
             <li>
-              Warning step (brown) and Finish step (purple) keep their styles
+              <strong>Bug 2 (Order of statements):</strong> Move
+              <code>return numberYear</code> to the last line of
+              <code>numberPrompt</code>, after declaring
+              <code>numberYear</code>.
             </li>
-            <li>All 6 numbered steps match the expected browser preview</li>
+            <li><strong>Bug 3 (Wrong variable converted):</strong> Convert the
+              user's input <code>Number(year)</code>, not the prompt label
+              <code>Number(text)</code>!</li>
           </ul>
         </div>
       </section>
