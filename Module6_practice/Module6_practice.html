@@ -54,65 +54,76 @@
         <span class="section-tag">TASK 01</span>
         <div class="task-header">
           <h2 class="neon-heading cyan-glow">
-            📦 Task 1: Product List &amp; Scope Fix
+            📦 Task 1: Fix <code>getNL</code> &amp; Return Full Name
           </h2>
         </div>
 
         <div class="badge-bar">
-         Block Scope {} • Global Accumulator • Number(prompt()) • Backticks `...`
+         return Statement • Function Name Match • Case Sensitivity
         </div>
 
         <p class="section-desc">
-          Download the starter files and fix <code>main.js</code> so that there
-          are no errors in the browser console (<code>F12</code>) and the
-          document displays the correct result: a numbered list of 3 products
-          with their individual weights and the accurate total weight of all
-          products.
+          Fix the <code>getNL</code> function in <code>main.js</code> so that it
+          returns the user's <strong>"First Name Last Name"</strong> and outputs
+          the correct greeting to the document.
         </p>
 
         <div class="download-bar">
-          <a href="../Lesson5_practice/downloads/Task_1.zip" download class="download-zip-btn"
+          <a href="../Module6_practice/downloads/Task_1.zip" download class="download-zip-btn"
             >⬇ Task_1.zip</a
           >
           <a
-            href="../Lesson5_practice/starter-files/Task_1/index.html"
+            href="../Module6_practice/starter-files/Task_1/index.html"
             download
             class="file-dl-link"
             >index.html</a
           >
-          <a href="../Lesson5_practice/starter-files/Task_1/main.js" download class="file-dl-link"
+          <a href="../Module6_practice/starter-files/Task_1/main.js" download class="file-dl-link"
             >main.js</a
           >
         </div>
 
-        <div class="code-block">
-          <span class="comment">// Starter bug preview in main.js</span><br />
-          <span class="keyword">let</span>
-          <span class="var-name">totalWeight</span> =
-          <span class="string">0</span>;<br />
-          {<br />
-          &nbsp;&nbsp;<span class="var-name">index</span>++;<br />
-          &nbsp;&nbsp;<span class="keyword">let</span>
-          <span class="var-name">weight</span> =
-          <span class="func">prompt</span>(<span class="string"
-            >`Enter weight of product ${index}`</span
-          >);<br />
-          &nbsp;&nbsp;<span class="keyword">let</span>
-          <span class="var-name">totalWeight</span> =
-          <span class="var-name">totalWeight</span> +
-          <span class="var-name">weight</span>;
-          <span class="comment">// Fix scope &amp; Number()!</span><br />
-          }
+        <div class="preview-box">
+          <div class="preview-label">Expected Browser Result</div>
+          <img
+            src="../Module6_practice/images/task1-greeting.png"
+            alt="Task 1 Expected Output: Hello Thor Odinson"
+            class="preview-img"
+          />
         </div>
 
+        <div class="code-block">
+          <span class="comment">// Starter main.js (contains bugs!)</span><br />
+          <span class="keyword">let</span>
+          <span class="keyword">function</span>
+          <span class="func">getNL</span>(<span class="var-name">name</span>,
+          <span class="var-name">lastname</span>) {
+          <span class="keyword">return</span> <span class="var-name">name</span>
+          <span class="keyword">let</span>
+          <span class="var-name">result</span> =
+          <span class="string">`${name} ${lastname}`</span>
+          }
+
+          <span class="keyword">let</span> <span class="var-name">nl</span> =
+          <span class="func">getFIO</span>(<span class="string">"Thor"</span>,
+          <span class="string">"Odinson"</span>)
+          <span class="func">document</span>.<span class="func">write</span
+          >(<span class="string">`Hello ${NL}`</span>
+        </div>
+        
         <div class="cyber-card">
           <div class="card-header">
-            <h3>Success Criteria</h3>
+            <h3>Troubleshooting Guide (If Stuck)</h3>
           </div>
           <ul class="cyber-list">
-            <li>No ReferenceError or other errors in DevTools Console (F12)</li>
-            <li>Each product displays its entered numeric weight</li>
-            <li>Total weight calculates the true mathematical sum</li>
+            <li><strong>Bug 1 (Early return):</strong>
+              <code>return name</code> stops the function immediately! Remove it
+              and <code>return result</code> after building the string.</li>
+            <li><strong>Bug 2 (Wrong function call):</strong> Replace
+              <code>getFIO(...)</code> with <code>getNL(...)</code> to match the
+              function definition.</li>
+            <li><strong>Bug 3 (Case mismatch):</strong> JavaScript is
+              case-sensitive — change <code>${NL}</code> to <code>${nl}</code>.</li>
           </ul>
         </div>
       </section>
